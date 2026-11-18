@@ -178,6 +178,9 @@ mixed JSON metadata, rather than introducing domain types to satisfy maximum-lev
 analysis. The lockfile update was the only blocked operation and was unnecessary
 for the completed checks; latest-release testing used the isolated install above.
 
+The follow-up [four-library comparison](comparison/RESULTS.md) separately evaluates
+ingestion and publishing alternatives against this evidence and the same fixtures.
+
 ## Smallest next step
 
 Implement one real Input discovery path against the current protocol: accept a feed

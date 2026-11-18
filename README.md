@@ -29,3 +29,6 @@ The isolated [vNext feed experiment](experiments/feed/README.md) captures origin
 RSS, builds a source-aware catalogue and evaluates regeneration with Laminas Feed.
 It includes offline hostile-feed tests and a YLNT reconciliation; it does not
 implement a podcast Input or change the existing Broadcast.
+
+The [reader/writer comparison](experiments/feed/comparison/RESULTS.md) also evaluates
+SimplePie, FeedIO, Poddle and CeusMedia/RSS against the preserved feed and fixtures.

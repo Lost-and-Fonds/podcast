@@ -9,6 +9,7 @@ Composer dependencies first. Locally, use Lerd:
 
 ```sh
 lerd composer install
+lerd composer --working-dir=experiments/feed/comparison install
 lerd composer feed:experiment -- fetch experiments/feed/captures/ylnt-new
 lerd composer feed:experiment -- derive experiments/feed/captures/ylnt-new experiments/feed/output/ylnt-new
 ./bin/test.sh
@@ -59,3 +60,11 @@ JSON arrays contain mixed external metadata. Production `src/` retains the exist
 maximum-level check. Formatting covers the experiment and tests. The test wrapper
 selects the repository's Lerd/CI runtime; `composer test` remains available for the
 wrapper to invoke.
+
+## Comparing other libraries
+
+The [library comparison](comparison/README.md) runs SimplePie, FeedIO, Poddle and
+CeusMedia/RSS through the same preserved input and hostile fixtures. Ingestion and
+publishing have separate results and [recommendations](comparison/RESULTS.md).
+Comparison dependencies are an isolated Composer project; CI installs both projects
+before running the combined test suite. Production dependencies remain unchanged.
