@@ -14,7 +14,7 @@
       "Podcast\\": "src/"
     }
   },
-  "scripts": {"test": "vendor/bin/pest", "test:static": "vendor/bin/phpstan analyse", "format": "vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php", "lint": ["composer dump-autoload --optimize --strict-psr --dry-run", "vendor/bin/php-cs-fixer check --allow-risky=yes --config=.php-cs-fixer.dist.php"]},
+  "scripts": {"feed:experiment": "@php experiments/feed/run.php", "analyse:experiment": "vendor/bin/phpstan analyse --configuration=experiments/feed/phpstan.neon --memory-limit=512M", "test": "vendor/bin/pest", "test:static": "vendor/bin/phpstan analyse", "format": "vendor/bin/php-cs-fixer fix --allow-risky=yes --config=.php-cs-fixer.dist.php", "lint": ["composer dump-autoload --optimize --strict-psr --dry-run", "vendor/bin/php-cs-fixer check --allow-risky=yes --config=.php-cs-fixer.dist.php"]},
   "repositories": [{"type": "vcs", "url": "https://github.com/Lost-and-Fonds/stashd-php-sdk.git"}, {"type": "vcs", "url": "https://github.com/Lost-and-Fonds/plugin-api.git"}],
   "config": {"allow-plugins": {"pestphp/pest-plugin": true}},
   "extra": {

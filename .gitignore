@@ -3,3 +3,8 @@
 /.phpunit.result.cache
 /build/
 /coverage/
+
+/experiments/feed/captures/
+/experiments/feed/output/
+
+/.phpunit.cache/
