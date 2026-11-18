@@ -6,10 +6,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
-        with: {php-version: '8.5', extensions: 'xmlwriter, curl, dom', coverage: none}
+        with: {php-version: '8.5', extensions: 'xmlwriter, curl, dom, xmlreader, mbstring', coverage: none}
       - run: composer validate --strict
       - run: composer install --no-interaction --prefer-dist
+      - run: composer --working-dir=experiments/feed/comparison validate --strict
+      - run: composer --working-dir=experiments/feed/comparison install --no-interaction --prefer-dist
       - run: composer lint
       - run: ./bin/test.sh
       - run: composer test:static
       - run: composer analyse:experiment
+      - run: composer analyse:comparison

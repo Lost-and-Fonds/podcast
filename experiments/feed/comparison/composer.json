@@ -1,0 +1,15 @@
+{
+  "name": "stashd/podcast-feed-comparison",
+  "description": "Isolated development-only comparison of podcast feed libraries",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": "^8.5",
+    "ext-mbstring": "*",
+    "simplepie/simplepie": "^1.9",
+    "php-feed-io/feed-io": "^6.5",
+    "phanan/poddle": "^1.2",
+    "ceus-media/rss": "^0.5.0"
+  },
+  "config": {"allow-plugins": {}}
+}
