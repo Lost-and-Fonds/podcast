@@ -22,3 +22,10 @@ and lifecycle orchestration.
 `stashd-plugin/helpers.lock.json` pins the GPL FFmpeg payload for linux/amd64
 and linux/arm64. Core verifies and materializes that payload; host PATH is not
 used.
+
+## Feed parsing experiment
+
+The isolated [vNext feed experiment](experiments/feed/README.md) captures original
+RSS, builds a source-aware catalogue and evaluates regeneration with Laminas Feed.
+It includes offline hostile-feed tests and a YLNT reconciliation; it does not
+implement a podcast Input or change the existing Broadcast.
