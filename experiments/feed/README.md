@@ -68,3 +68,11 @@ CeusMedia/RSS through the same preserved input and hostile fixtures. Ingestion a
 publishing have separate results and [recommendations](comparison/RESULTS.md).
 Comparison dependencies are an isolated Composer project; CI installs both projects
 before running the combined test suite. Production dependencies remain unchanged.
+
+## DOM/XPath reader
+
+The [standalone DOM reader evaluation](DOM-READER.md) compares explicit RSS 2.0
+extraction with native Laminas getters and the existing source-aware adapter. Run
+`lerd composer feed:dom -- CAPTURE_DIRECTORY NEW_OUTPUT_DIRECTORY` for separate
+catalogues and the shared fixture comparison; this command needs only the main
+Composer dependencies.

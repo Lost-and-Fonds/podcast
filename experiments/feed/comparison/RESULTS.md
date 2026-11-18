@@ -273,3 +273,7 @@ Keep the existing Laminas source-aware boundary and make the next small real Inp
 path exercise Core-mediated retrieval, stable identities, declared enclosures and
 reported deficiencies. Do not add any of these experimental dependencies to the
 production plugin yet.
+
+The later [standalone DOM/XPath experiment](../DOM-READER.md) revisits ingestion for
+a deliberately RSS 2.0-only Input. It supports explicit DOM extraction as the
+preservation boundary while keeping the publishing recommendation unchanged.

@@ -32,3 +32,6 @@ implement a podcast Input or change the existing Broadcast.
 
 The [reader/writer comparison](experiments/feed/comparison/RESULTS.md) also evaluates
 SimplePie, FeedIO, Poddle and CeusMedia/RSS against the preserved feed and fixtures.
+
+The [DOM/XPath reader evaluation](experiments/feed/DOM-READER.md) compares a
+standalone RSS 2.0 reader with Laminas on the same evidence and fixtures.
