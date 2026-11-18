@@ -38,6 +38,8 @@ final class Comparison
                 return ['status' => 'blocked_by_harness', 'reason' => 'External DTD/entity policy; not a native parser result.'];
             }
             $data = match ($library) {
+                'dom' => DomReader::read($xml),
+                'laminas' => self::laminas($xml),
                 'simplepie' => self::simplepie($xml),
                 'feedio' => self::feedio($xml),
                 'poddle' => AdditionalLibraries::poddle($xml),
@@ -72,6 +74,30 @@ final class Comparison
             libxml_clear_errors();
             libxml_use_internal_errors($previous);
         }
+    }
+
+    /** Native getters only; the existing Experiment::parse is the separate source-aware adapter.
+     * @return array<string, mixed>
+     */
+    private static function laminas(string $xml): array
+    {
+        $feed = \Laminas\Feed\Reader\Reader::importString($xml);
+        $items = [];
+
+        foreach ($feed as $entry) {
+            $issues = [];
+            $date = null;
+
+            try {
+                $date = $entry->getDateCreated()?->format(DATE_ATOM);
+            } catch (Throwable $error) {
+                $issues[] = 'date_getter_error: ' . $error->getMessage();
+            }
+            $media = $entry->getEnclosure();
+            $items[] = ['id' => $entry->getId(), 'title' => $entry->getTitle(), 'url' => $entry->getLink(), 'description' => $entry->getDescription(), 'content' => $entry->getContent(), 'published_at' => $date, 'enclosures' => $media === null ? [] : [['url' => $media->url ?? $media->href ?? null, 'type' => $media->type ?? null, 'length' => $media->length ?? null]], 'issues' => $issues];
+        }
+
+        return ['feed' => ['title' => $feed->getTitle(), 'description' => $feed->getDescription()], 'items' => $items, 'order_policy' => 'Native Reader getters, source order; no source-aware corrections.'];
     }
 
     /** @return array<string, mixed> */
