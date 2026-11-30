@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0595ca509cffa5402221f64048b2ad69",
+    "content-hash": "b382d7f73b59780f0dce88864f7f7182",
     "packages": [
         {
             "name": "laminas/laminas-escaper",
@@ -1124,6 +1124,48 @@
                 "source": "https://github.com/Jean85/pretty-package-versions/tree/2.1.1"
             },
             "time": "2025-03-19T14:43:43+00:00"
+        },
+        {
+            "name": "lost-and-fonds/ticker-tape",
+            "version": "v0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Lost-and-Fonds/ticker-tape.git",
+                "reference": "d78e692f1259c23285336efcf8e0561e7003cef6"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Lost-and-Fonds/ticker-tape/zipball/d78e692f1259c23285336efcf8e0561e7003cef6",
+                "reference": "d78e692f1259c23285336efcf8e0561e7003cef6",
+                "shasum": ""
+            },
+            "require": {
+                "ext-dom": "*",
+                "ext-libxml": "*",
+                "ext-xmlreader": "*",
+                "lib-libxml": ">=2.9.14",
+                "php": "^8.3"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.1",
+                "phpunit/phpunit": "^12.5"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "TickerTape\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "A standalone RSS reader that preserves publisher data and reports uncertainty.",
+            "support": {
+                "issues": "https://github.com/Lost-and-Fonds/ticker-tape/issues",
+                "source": "https://github.com/Lost-and-Fonds/ticker-tape/tree/v0.1.0"
+            },
+            "time": "2026-11-30T00:39:06+00:00"
         },
         {
             "name": "myclabs/deep-copy",

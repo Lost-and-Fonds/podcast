@@ -11,4 +11,3 @@ if (! is_file(__DIR__ . '/vendor/autoload.php')) {
 require_once __DIR__ . '/vendor/autoload.php';
 require_once __DIR__ . '/Comparison.php';
 require_once __DIR__ . '/AdditionalLibraries.php';
-require_once dirname(__DIR__) . '/DomReader.php';

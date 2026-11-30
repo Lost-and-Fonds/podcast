@@ -38,7 +38,6 @@ final class Comparison
                 return ['status' => 'blocked_by_harness', 'reason' => 'External DTD/entity policy; not a native parser result.'];
             }
             $data = match ($library) {
-                'dom' => DomReader::read($xml),
                 'laminas' => self::laminas($xml),
                 'simplepie' => self::simplepie($xml),
                 'feedio' => self::feedio($xml),

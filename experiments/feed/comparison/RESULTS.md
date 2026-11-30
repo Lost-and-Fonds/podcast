@@ -1,5 +1,8 @@
 # Reader and publisher suitability — 18 November 2026
 
+> Historical reader and writer comparison. See the [Ticker Tape audit](../TICKER-TAPE.md)
+> for the current offline reader.
+
 **Keep Laminas for the next Input experiment and for publishing.** SimplePie is a
 credible ingestion alternative with careful API selection. CeusMedia is a useful
 RSS/iTunes writer candidate, but neither it nor FeedIO currently reduces the work

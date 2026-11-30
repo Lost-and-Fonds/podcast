@@ -25,13 +25,13 @@ used.
 
 ## Feed parsing experiment
 
-The isolated [vNext feed experiment](experiments/feed/README.md) captures original
-RSS, builds a source-aware catalogue and evaluates regeneration with Laminas Feed.
-It includes offline hostile-feed tests and a YLNT reconciliation; it does not
-implement a podcast Input or change the existing Broadcast.
+The isolated [feed experiment](experiments/feed/README.md) captures original RSS
+and inspects retained bytes offline with Ticker Tape. It includes synthetic
+feed tests and a [reproducible 52-item YLNT audit](experiments/feed/TICKER-TAPE.md).
+The plugin ships Broadcast and OPML export; there is no production Podcast Input.
 
 The [reader/writer comparison](experiments/feed/comparison/RESULTS.md) also evaluates
 SimplePie, FeedIO, Poddle and CeusMedia/RSS against the preserved feed and fixtures.
 
-The [DOM/XPath reader evaluation](experiments/feed/DOM-READER.md) compares a
-standalone RSS 2.0 reader with Laminas on the same evidence and fixtures.
+The [historical DOM/XPath evaluation](experiments/feed/DOM-READER.md) records the
+comparison that preceded Ticker Tape.

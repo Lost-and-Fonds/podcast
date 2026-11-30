@@ -1,5 +1,5 @@
 parameters:
     level: 6
-    paths: [Experiment.php, DomReader.php, run.php, compare-dom.php]
+    paths: [Experiment.php, TickerTapeEvidence.php, run.php, inspect-ticker-tape.php]
     scanFiles: [comparison/Comparison.php]
     treatPhpDocTypesAsCertain: false

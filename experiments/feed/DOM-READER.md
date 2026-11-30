@@ -1,5 +1,9 @@
 # DOM/XPath reader versus Laminas
 
+> Historical evaluation. The reader and its CLI were retired in favor of
+> [Ticker Tape](TICKER-TAPE.md). The commands below describe the original
+> experiment at [commit `f6cbc4f`](https://github.com/Lost-and-Fonds/podcast/tree/f6cbc4ffa4fa526c0038a03ca5e2532e46899099).
+
 **For a deliberately RSS 2.0-only podcast Input, direct DOM/XPath extraction is a
 credible next implementation choice. Keep Laminas Writer for publishing.** The
 library remains useful for broader RSS/Atom support; this experiment does not

@@ -1,3 +1,10 @@
 # Dependency decisions
 
-Podcast uses XMLWriter and PHP date/URL facilities. No RSS framework is used: precise namespace control and safe escaping are the only required feed features. ffmpeg is an external helper payload owned by the release artifact, not a PHP wrapper or a core dependency.
+Podcast Broadcast uses Laminas Feed Writer to generate RSS. The offline feed
+experiment uses the published `lost-and-fonds/ticker-tape` package to interpret
+RSS 2.0. Ticker Tape is a development dependency until there is a production
+Input. Laminas Reader remains in the historical comparisons and verifies the
+regeneration experiment.
+
+FFmpeg is an external helper payload owned by the release artifact, not a PHP
+wrapper or a Core dependency.

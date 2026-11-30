@@ -1,5 +1,8 @@
 # Laminas Feed evaluation — 18 November 2026
 
+> Historical evaluation. See the [Ticker Tape audit](TICKER-TAPE.md) for the
+> current offline reader and comparison. Laminas Writer is still in use.
+
 **Recommendation: retain Laminas Feed for reading and writing, with a small
 source-aware adapter. Do not treat its convenience getters as a lossless source
 model.** No new production interfaces or Core changes are needed for this result.
