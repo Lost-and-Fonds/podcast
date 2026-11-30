@@ -11,7 +11,7 @@ Composer dependencies first. Locally, use Lerd:
 lerd composer install
 lerd composer --working-dir=experiments/feed/comparison install
 lerd composer feed:experiment -- fetch experiments/feed/captures/ylnt-new
-lerd composer feed:experiment -- derive experiments/feed/captures/ylnt-new experiments/feed/output/ylnt-new
+lerd composer feed:ticker-tape -- experiments/feed/captures/ylnt-new experiments/feed/output/ylnt-new
 ./bin/test.sh
 lerd composer lint
 lerd composer test:static
@@ -20,9 +20,10 @@ lerd composer analyse:experiment
 
 In CI or another PHP environment, use `composer` without `lerd` and
 `CI=1 ./bin/test.sh`. CI uses fixtures and a loopback HTTP server, never Fireside.
-`fetch NEW_DIRECTORY [URL]` accepts another HTTP(S) feed. `derive CAPTURE_DIRECTORY
-NEW_DIRECTORY` works entirely offline. Each destination must be new: a rerun cannot
-replace source evidence or leave stale output looking like a successful run.
+`fetch NEW_DIRECTORY [URL]` accepts another HTTP(S) feed. `feed:ticker-tape --
+CAPTURE_DIRECTORY NEW_DIRECTORY` works entirely offline. Each destination must be
+new: a rerun cannot replace source evidence or leave stale output looking like a
+successful run.
 
 `fetch` saves `source.xml`, `headers.txt` (including redirect response headers), and
 `capture.json` (requested/final URLs, UTC completion timestamp, status, redirect
@@ -34,7 +35,16 @@ an 8 MiB body limit. An error exits nonzero and preserves the received body and
 metadata, marked incomplete for transport errors. A failed or digest-mismatched
 capture cannot be derived. There are no automatic retries or conditional requests.
 
-`derive` saves:
+`feed:ticker-tape` consumes the released reader directly. It writes
+`ticker-tape.json` with separate raw and interpreted values, validity, diagnostic
+codes and source locations. Its read-only source tree keeps unknown namespaces
+and repeated elements accessible. A document failure writes a rejected report
+and exits nonzero; an accepted document can still carry field or item issues.
+The JSON is an experiment artifact and may contain publisher content and URLs.
+The original `source.xml` remains the byte-level reference.
+
+The historical Laminas-based `feed:experiment -- derive` command still exercises
+regeneration and saves:
 
 - `catalogue.json`: source fields and attributes/XML, normalised values, Laminas
   interpretations, explicitly labelled inferences and anomalies. Each item's
@@ -69,10 +79,9 @@ publishing have separate results and [recommendations](comparison/RESULTS.md).
 Comparison dependencies are an isolated Composer project; CI installs both projects
 before running the combined test suite. Production dependencies remain unchanged.
 
-## DOM/XPath reader
+## Reader evidence
 
-The [standalone DOM reader evaluation](DOM-READER.md) compares explicit RSS 2.0
-extraction with native Laminas getters and the existing source-aware adapter. Run
-`lerd composer feed:dom -- CAPTURE_DIRECTORY NEW_OUTPUT_DIRECTORY` for separate
-catalogues and the shared fixture comparison; this command needs only the main
-Composer dependencies.
+The [Ticker Tape audit](TICKER-TAPE.md) describes how to reproduce the results
+on the original YLNT capture. It needs only the plugin's main Composer project
+with development dependencies. The [historical DOM/XPath evaluation](DOM-READER.md)
+retains the prior reader comparison.
