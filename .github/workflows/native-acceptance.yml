@@ -14,11 +14,11 @@ jobs:
       matrix:
         include:
           - arch: amd64
-            runner: ubuntu-24.04
+            runner: ubuntu-22.04
             umoci: b51c267ec394499e42c6fde47f240b7b7dba57ea49df0b5acd304378b82a3b71
             oras: 9ce999f8d2de03fc03968b29d743077a58783e545e5eaa53917ca177352d0e59
           - arch: arm64
-            runner: ubuntu-24.04-arm
+            runner: ubuntu-22.04-arm
             umoci: 5cfd17f2e7a4bcf9ed67ea1b955ca893d200349b9ce6a3d3707dba415f458a1f
             oras: ac7156f93a21e903f7ad606c792f3560f17e0cd0e36365634701b1e7cc4e4eca
     runs-on: ${{ matrix.runner }}
