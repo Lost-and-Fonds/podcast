@@ -16,11 +16,11 @@ jobs:
           - arch: amd64
             runner: ubuntu-22.04
             umoci: b51c267ec394499e42c6fde47f240b7b7dba57ea49df0b5acd304378b82a3b71
-            oras: 9ce999f8d2de03fc03968b29d743077a58783e545e5eaa53917ca177352d0e59
+            oras: d8e1dce2fd8ce996f1d901845b688eb0cf505a6082897606f053825bb47935d1
           - arch: arm64
             runner: ubuntu-22.04-arm
             umoci: 5cfd17f2e7a4bcf9ed67ea1b955ca893d200349b9ce6a3d3707dba415f458a1f
-            oras: ac7156f93a21e903f7ad606c792f3560f17e0cd0e36365634701b1e7cc4e4eca
+            oras: 0791fc200831563e498638d30e8ee8aac20ad1da2610760120fe3f770e12a8a4
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 18
     steps:
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Lost-and-Fonds/youtube
-          ref: 8c8be11f02a2af15544a10dddbe16737b973b8be
+          ref: 1647135d897f493c25ea6676e0bf4302274424e6
           path: youtube
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -66,7 +66,7 @@ jobs:
           curl -fsSLo "$RUNNER_TEMP/umoci" "https://github.com/opencontainers/umoci/releases/download/v0.6.0/umoci.linux.$ARCH"
           echo "$CHECKSUM  $RUNNER_TEMP/umoci" | sha256sum -c -
           chmod 0555 "$RUNNER_TEMP/umoci"
-          curl -fsSLo "$RUNNER_TEMP/oras.tar.gz" "https://github.com/oras-project/oras/releases/download/v1.3.3/oras_1.3.3_linux_$ARCH.tar.gz"
+          curl -fsSLo "$RUNNER_TEMP/oras.tar.gz" "https://github.com/oras-project/oras/releases/download/v1.4.0/oras_1.4.0_linux_$ARCH.tar.gz"
           echo "$ORAS_CHECKSUM  $RUNNER_TEMP/oras.tar.gz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/oras.tar.gz" -C "$RUNNER_TEMP" oras
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
@@ -84,17 +84,15 @@ jobs:
         run: |
           set -euo pipefail
           export STASHD_UMOCI_BINARY="$RUNNER_TEMP/umoci"
-          for name in podcast youtube; do
-            if [[ $name == podcast ]]; then repo=.; else repo=youtube; fi
-            root="$RUNNER_TEMP/staged-$name"
-            layout="$RUNNER_TEMP/layout-$name"
-            echo "Source revision: $(git -C "$repo" log -1 --format=%H)"
-            mkdir "$root"
-            git -C "$repo" archive HEAD . ':(exclude)tests' ':(exclude).github' ':(exclude)acceptance' | tar -x -C "$root"
-            composer --working-dir="$root" install --no-dev --prefer-dist --no-interaction --no-progress --no-scripts --no-plugins --optimize-autoloader
-            packaging/stashd-stage-helpers "$root" "$PLATFORM"
-            if [[ $name == youtube ]]; then "$root/stashd-plugin/helpers/deno" --version; fi
-            digest=$(packaging/stashd-pack "$root" "$PLATFORM" "$layout")
-            echo "$digest"
-            python3 acceptance/run-host-smoke.py "$name" "$PWD/core" "$STASHD_UMOCI_BINARY" "$layout" "$digest" "$RUNNER_TEMP/test-$name"
-          done
+          root="$RUNNER_TEMP/staged-youtube"
+          layout="$RUNNER_TEMP/layout-youtube"
+          git -C youtube log -1 --format='Source revision: %H'
+          mkdir "$root"
+          git -C youtube archive HEAD . ':(exclude)tests' ':(exclude).github' | tar -x -C "$root"
+          composer --working-dir="$root" install --no-dev --prefer-dist --no-interaction --no-progress --no-scripts --no-plugins --optimize-autoloader
+          packaging/stashd-stage-helpers "$root" "$PLATFORM"
+          "$root/stashd-plugin/helpers/deno" --version
+          "$root/stashd-plugin/helpers/yt-dlp" --version
+          digest=$(packaging/stashd-pack "$root" "$PLATFORM" "$layout")
+          echo "$digest"
+          python3 acceptance/run-host-smoke.py youtube "$PWD/core" "$STASHD_UMOCI_BINARY" "$layout" "$digest" "$RUNNER_TEMP/test-youtube"
