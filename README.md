@@ -19,6 +19,7 @@ and lifecycle orchestration.
 
 ## Release artifact
 
-`stashd-plugin/helpers.lock.json` pins the GPL FFmpeg payload for linux/amd64
-and linux/arm64. Core verifies and materializes that payload; host PATH is not
-used.
+`stashd-plugin/helpers.lock.json` pins FFmpeg 9.1 for linux/amd64 and
+linux/arm64. The provider workflow verifies the helper and packages it
+with `stashd-pack`. The runtime invokes the packaged executable. See
+[FFmpeg notices and corresponding source](stashd-plugin/licenses/ffmpeg/README.md).

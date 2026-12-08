@@ -2,12 +2,12 @@
   "schema": 1,
   "helpers": {
     "ffmpeg": {
-      "version": "N-126717-g150c4e9edf",
+      "version": "9.1",
       "license": "GPL-3.0-or-later",
-      "source": "https://github.com/BtbN/FFmpeg-Builds/releases/tag/autobuild-2026-09-20-13-11",
+      "source": "https://github.com/Lost-and-Fonds/stashd-packaging/releases/tag/ffmpeg-9.1-build.1",
       "platforms": {
-        "linux-amd64": {"url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-09-20-13-11/ffmpeg-N-126717-g150c4e9edf-linux64-gpl.tar.xz", "sha256": "ae89029125072aba13a9b4abe21c4df2bef5055e93d14965ae2ba2768089cbaa", "archive_binary": "ffmpeg-N-126717-g150c4e9edf-linux64-gpl/bin/ffmpeg"},
-        "linux-arm64": {"url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-09-20-13-11/ffmpeg-N-126716-g3faf57342f-linuxarm64-gpl.tar.xz", "sha256": "31c683da0c043692565d33a70b035e0d697fd838d95072ace9b6eef819bd5092", "archive_binary": "ffmpeg-N-126716-g3faf57342f-linuxarm64-gpl/bin/ffmpeg"}
+        "linux-amd64": {"url": "https://github.com/Lost-and-Fonds/stashd-packaging/releases/download/ffmpeg-9.1-build.1/ffmpeg-9.1-linux-amd64.tar.xz", "sha256": "02f9f634b34a4e4e1fab29febe9692a0255a975a8c04237ddbe297dd87325e37", "archive_binary": "ffmpeg-9.1-linux-amd64/bin/ffmpeg"},
+        "linux-arm64": {"url": "https://github.com/Lost-and-Fonds/stashd-packaging/releases/download/ffmpeg-9.1-build.1/ffmpeg-9.1-linux-arm64.tar.xz", "sha256": "bbc11d6cc6f83ec14b2b8e2d1b46ee67ca74f9d0de40d061157cceb3d75cc49b", "archive_binary": "ffmpeg-9.1-linux-arm64/bin/ffmpeg"}
       }
     }
   }
