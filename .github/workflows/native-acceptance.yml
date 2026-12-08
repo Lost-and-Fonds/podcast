@@ -1,0 +1,87 @@
+name: FFmpeg native legacy host acceptance
+
+on:
+  push:
+    branches: [verify/ffmpeg-9.1-native]
+
+permissions:
+  contents: read
+
+jobs:
+  legacy-host:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+            umoci: b51c267ec394499e42c6fde47f240b7b7dba57ea49df0b5acd304378b82a3b71
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+            umoci: 5cfd17f2e7a4bcf9ed67ea1b955ca893d200349b9ce6a3d3707dba415f458a1f
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: Lost-and-Fonds/youtube
+          ref: 8c8be11f02a2af15544a10dddbe16737b973b8be
+          path: youtube
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: Lost-and-Fonds/stashd-core-php
+          ref: a4336d9c8c50c7ad98f14b2d489f9bb49a421b14
+          path: core
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: Lost-and-Fonds/stashd-packaging
+          ref: 0862d5cc39485257723a6adfb8d802da91616a59
+          path: packaging
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
+        with:
+          php-version: '8.5'
+          extensions: pdo_sqlite, pdo_pgsql, xml, xmlwriter, intl, sodium, iconv
+          coverage: none
+      - uses: oras-project/setup-oras@22ce207df3b08e061f537244349aac6ae1d214f6
+        with:
+          version: 1.3.3
+      - name: Set up the disposable host
+        env:
+          ARCH: ${{ matrix.arch }}
+          CHECKSUM: ${{ matrix.umoci }}
+        run: |
+          set -euo pipefail
+          uname -m
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends bubblewrap ffmpeg
+          curl -fsSLo "$RUNNER_TEMP/umoci" "https://github.com/opencontainers/umoci/releases/download/v0.6.0/umoci.linux.$ARCH"
+          echo "$CHECKSUM  $RUNNER_TEMP/umoci" | sha256sum -c -
+          chmod 0555 "$RUNNER_TEMP/umoci"
+          bwrap --unshare-user --unshare-net --ro-bind / / -- /usr/bin/true
+          composer --working-dir=core install --no-dev --prefer-dist --no-interaction --no-progress --no-scripts --no-plugins
+      - name: Install and exercise the staged packages
+        env:
+          PLATFORM: linux-${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          export STASHD_UMOCI_BINARY="$RUNNER_TEMP/umoci"
+          for name in podcast youtube; do
+            if [[ $name == podcast ]]; then repo=.; else repo=youtube; fi
+            root="$RUNNER_TEMP/staged-$name"
+            layout="$RUNNER_TEMP/layout-$name"
+            echo "Source revision: $(git -C "$repo" log -1 --format=%H)"
+            mkdir "$root"
+            git -C "$repo" archive HEAD . ':(exclude)tests' ':(exclude).github' ':(exclude)acceptance' | tar -x -C "$root"
+            composer --working-dir="$root" install --no-dev --prefer-dist --no-interaction --no-progress --no-scripts --no-plugins --optimize-autoloader
+            packaging/stashd-stage-helpers "$root" "$PLATFORM"
+            if [[ $name == youtube ]]; then "$root/stashd-plugin/helpers/deno" --version; fi
+            digest=$(packaging/stashd-pack "$root" "$PLATFORM" "$layout")
+            echo "$digest"
+            python3 acceptance/run-host-smoke.py "$name" "$PWD/core" "$STASHD_UMOCI_BINARY" "$layout" "$digest" "$RUNNER_TEMP/test-$name"
+          done
