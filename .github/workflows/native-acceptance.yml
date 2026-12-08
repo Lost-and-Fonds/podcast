@@ -16,9 +16,11 @@ jobs:
           - arch: amd64
             runner: ubuntu-24.04
             umoci: b51c267ec394499e42c6fde47f240b7b7dba57ea49df0b5acd304378b82a3b71
+            oras: 9ce999f8d2de03fc03968b29d743077a58783e545e5eaa53917ca177352d0e59
           - arch: arm64
             runner: ubuntu-24.04-arm
             umoci: 5cfd17f2e7a4bcf9ed67ea1b955ca893d200349b9ce6a3d3707dba415f458a1f
+            oras: ac7156f93a21e903f7ad606c792f3560f17e0cd0e36365634701b1e7cc4e4eca
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 18
     steps:
@@ -48,13 +50,11 @@ jobs:
           php-version: '8.5'
           extensions: pdo_sqlite, pdo_pgsql, xml, xmlwriter, intl, sodium, iconv
           coverage: none
-      - uses: oras-project/setup-oras@22ce207df3b08e061f537244349aac6ae1d214f6
-        with:
-          version: 1.3.3
       - name: Set up the disposable host
         env:
           ARCH: ${{ matrix.arch }}
           CHECKSUM: ${{ matrix.umoci }}
+          ORAS_CHECKSUM: ${{ matrix.oras }}
         run: |
           set -euo pipefail
           uname -m
@@ -63,6 +63,10 @@ jobs:
           curl -fsSLo "$RUNNER_TEMP/umoci" "https://github.com/opencontainers/umoci/releases/download/v0.6.0/umoci.linux.$ARCH"
           echo "$CHECKSUM  $RUNNER_TEMP/umoci" | sha256sum -c -
           chmod 0555 "$RUNNER_TEMP/umoci"
+          curl -fsSLo "$RUNNER_TEMP/oras.tar.gz" "https://github.com/oras-project/oras/releases/download/v1.3.3/oras_1.3.3_linux_$ARCH.tar.gz"
+          echo "$ORAS_CHECKSUM  $RUNNER_TEMP/oras.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/oras.tar.gz" -C "$RUNNER_TEMP" oras
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
           bwrap --unshare-user --unshare-net --ro-bind / / -- /usr/bin/true
           composer --working-dir=core install --no-dev --prefer-dist --no-interaction --no-progress --no-scripts --no-plugins
       - name: Install and exercise the staged packages
