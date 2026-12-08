@@ -70,7 +70,13 @@ jobs:
           echo "$ORAS_CHECKSUM  $RUNNER_TEMP/oras.tar.gz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/oras.tar.gz" -C "$RUNNER_TEMP" oras
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
-          bwrap --unshare-user --unshare-net --ro-bind / / -- /usr/bin/true
+          # The legacy sandbox has no /etc/alternatives or runner tool cache.
+          php_binary=$(readlink -f "$(command -v php)")
+          if [[ "$php_binary" != /usr/local/bin/php ]]; then
+            sudo install -m 0755 "$php_binary" /usr/local/bin/php
+          fi
+          bwrap --unshare-user --unshare-net --ro-bind /usr /usr --ro-bind /lib /lib \
+            --ro-bind-try /lib64 /lib64 -- /usr/local/bin/php --version
           composer --working-dir=core install --no-dev --prefer-dist --no-interaction --no-progress --no-scripts --no-plugins
       - name: Install and exercise the staged packages
         env:
